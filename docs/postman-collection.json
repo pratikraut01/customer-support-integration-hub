@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "Customer Support Integration Hub",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Escalate Case",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "X-Agent-Role", "value": "AGENT"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Login failure\",\n  \"description\": \"SSO broken\",\n  \"priority\": \"HIGH\",\n  \"agentId\": \"agent-1\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/support-cases/CASE-100/escalations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["support-cases", "CASE-100", "escalations"]
+        }
+      }
+    },
+    {
+      "name": "Get Job Status",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/integration-jobs/1"
+      }
+    },
+    {
+      "name": "Operator Retry",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "X-Agent-Role", "value": "OPERATOR"}],
+        "url": "http://localhost:8080/integration-jobs/1/retry"
+      }
+    },
+    {
+      "name": "Engineering Webhook",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "X-Signature", "value": "REPLACE_WITH_HMAC"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"evt-demo-1\",\n  \"eventType\": \"status_changed\",\n  \"issueId\": \"ENG-DEMO\",\n  \"status\": \"RESOLVED\",\n  \"progressNote\": \"Fixed SSO config\",\n  \"correlationKey\": \"ESC-...\",\n  \"timestamp\": 1730000000\n}"
+        },
+        "url": "http://localhost:8080/webhooks/engineering"
+      }
+    }
+  ]
+}
